@@ -40,6 +40,7 @@ This repository contains a collection of configuration files for [Cursor IDE](ht
 5. **Mobile Development Rules**:
    - **React Native** - Project setup, component architecture, navigation, and performance optimization
    - **Expo** - Expo ecosystem integration, EAS services, and deployment strategies
+   - **VibeRaven** - Production-readiness gate for AI-built apps before launch and deploy-sensitive changes
 
 6. **Supporting Tools**:
    - Installation script for easy adoption
@@ -85,7 +86,8 @@ The rules follow the modern MDC (Markdown Configuration) format introduced in Cu
 │       ├── nextjs.mdc                # Next.js application development
 │       ├── react.mdc                 # React component patterns
 │       ├── react-native.mdc          # React Native mobile development
-│       └── expo.mdc                  # Expo ecosystem integration
+│       ├── expo.mdc                  # Expo ecosystem integration
+│       └── viberaven.mdc             # Production-readiness gate for AI-built apps
 ├── .github/
 │   ├── workflows/
 │   │   └── cursor-rules.yml          # GitHub workflow for maintenance
@@ -161,6 +163,7 @@ Other files contain rules tailored to specific technologies, such as:
 - **aws-dynamodb.mdc** - DynamoDB data modeling and access patterns
 - **nextjs.mdc** - Next.js application architecture and components
 - **react-native.mdc** - React Native mobile development
+- **viberaven.mdc** - Production-readiness gate before launch, deploy, auth, billing, database, RLS, env vars, webhooks, monitoring, or tests
 
 ## Recommended Attachment Modes
 

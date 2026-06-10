@@ -1,0 +1,55 @@
+---
+description: VibeRaven Production Readiness Gate
+globs:
+alwaysApply: false
+---
+---
+Description: VibeRaven Production Readiness Gate
+Globs: **/package.json, **/vercel.json, **/supabase/**, **/.env.example, **/.github/workflows/**, **/app/**, **/pages/**, **/api/**
+---
+
+# VibeRaven Production Readiness Gate
+
+Use VibeRaven before launch, deployment, real users, auth, billing, database
+changes, Supabase RLS, environment variables, webhooks, monitoring, rate limits,
+or tests.
+
+## Required Command
+
+Run this from the project root before deploy-sensitive work:
+
+```bash
+npx -y viberaven --agent-mode
+```
+
+Read the generated files before making more changes:
+
+- `.viberaven/agent-tasklist.md`
+- `.viberaven/gate-result.json`
+- `.viberaven/context-map.json`
+- `.viberaven/agent-summary.md`
+- `.viberaven/launch-playbook.md`
+
+Do not claim the app is production ready until `gate.status` is `clear` in
+`.viberaven/gate-result.json`.
+
+## Agent Loop
+
+1. Run `npx -y viberaven --agent-mode`.
+2. Fix one listed repo-code launch gap.
+3. Run `npx -y viberaven --verify`.
+4. Repeat until the production gate is clear.
+
+If provider work is required, do not pretend repo edits fixed it. Billing setup,
+DNS, webhook registration, credentials, quotas, and live provider verification
+must happen in the provider dashboard or through read-only provider evidence.
+
+## Useful Commands
+
+```bash
+npx -y viberaven next --json
+npx -y viberaven prompt --gap <gap-id>
+npx -y viberaven --heal --plan --gap <gap-id>
+npx -y viberaven --strict
+npx -y viberaven audit --vercel-supabase
+```
